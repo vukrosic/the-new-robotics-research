@@ -1,6 +1,6 @@
 # Question 10
 
-Group C. Older robotics methods as tools. State: needs the `llm_calls_tools` harness and a small trained skill.
+Group C. Older robotics methods as tools. State: `llm_calls_tools` is ready; its `skill` tool is the hand-written controller standing in for a trained skill.
 
 ## Question
 If the LLM can call a VLA with commands like "pick up the red block", does it beat both the LLM alone and the VLA alone?
@@ -25,9 +25,19 @@ AMP1 (arXiv 2611.09892): LLM agent 85.6% vs best VLA 49.2%; GR00T 2 puts an LLM 
 - LLM + skill beats both alone: trained skills are worth keeping as tools.
 - LLM alone matches LLM + skill: the trained skill adds nothing at this scale.
 
+## Start today
+```bash
+# LLM + skill
+python -m harnesses.run --env peg_slot --env-kw clearance=0.005 --harness llm_calls_tools \
+    --backend claude_cli --model haiku --tools move_to,hold,skill --episodes 5
+# LLM alone (same harness, no skill) and skill alone
+python -m harnesses.run --env peg_slot --env-kw clearance=0.005 --harness llm_calls_tools \
+    --backend claude_cli --model haiku --tools move_to,hold --episodes 5
+python -m harnesses.run --env peg_slot --env-kw clearance=0.005 --harness scripted --episodes 20
+```
+
 ## Needs
-- The `llm_calls_tools` harness.
-- A small command-conditioned trained skill.
+- A small command-conditioned trained skill to replace the hand-written stand-in (`SKILLS` in `harnesses/llm_calls_tools.py`).
 
 ## Public benchmark to scale up later
 SimplerEnv: it evaluates trained robot policies, which can serve as the VLA tool.

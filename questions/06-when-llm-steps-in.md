@@ -1,6 +1,6 @@
 # Question 6
 
-Group A. Deciding every step vs writing code once. State: needs the `llm_brain_small_controller` harness.
+Group A. Deciding every step vs writing code once. State: ready to run with `llm_brain_small_controller` and a live backend.
 
 ## Question
 Should the LLM step in every step, every few steps, or only when the code reports it is stuck, and which gives the most successes per LLM call?
@@ -25,9 +25,20 @@ System Switch (arXiv 2610.09683) gates a slow model in a game, not a robot
 - One schedule gives the most successes per call on every env: that becomes the default.
 - The best schedule changes by env: report which env property (motion, search, disturbance) picks it.
 
+## Start today
+```bash
+# only when stuck (score has not risen for 40 steps)
+python -m harnesses.run --env moving_target --env-kw knock_at=100 --harness llm_brain_small_controller \
+    --backend claude_cli --model haiku --stuck-window 40 --episodes 5
+# on a timer, every 50 steps
+python -m harnesses.run --env moving_target --env-kw knock_at=100 --harness llm_brain_small_controller \
+    --backend claude_cli --model haiku --replan-every 50 --stuck-window 0 --episodes 5
+```
+The stuck signal is the env score not rising; `call_reasons` in each row says why each call happened.
+
 ## Needs
-- The `llm_brain_small_controller` harness.
-- A stuck signal that the small controller can report.
+- Live runs with your own model; there are no replays for this harness yet.
+- A stuck signal the controller code reports itself (v0 uses the env score).
 
 ## Public benchmark to scale up later
 CALVIN: its long task chains test when to call the planner again.

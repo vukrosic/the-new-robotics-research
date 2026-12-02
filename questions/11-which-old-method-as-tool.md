@@ -1,6 +1,6 @@
 # Question 11
 
-Group C. Older robotics methods as tools. State: needs `llm_calls_tools`.
+Group C. Older robotics methods as tools. State: `llm_calls_tools` is ready with `move_to` (motion planner stand-in), `hold` and `skill`; the other tools are not built.
 
 ## Question
 Of the older methods (VLA, grasp model, motion planner, RL skill), which one helps an LLM most as a tool, and on which tasks?
@@ -25,9 +25,16 @@ Dex-S0 (arXiv 2611.38281): 3% to 63% on precision tasks once an LLM steers a lea
 - One tool helps most on every env: keep that method.
 - Different tools help on different envs: report the tool per task type.
 
+## Start today
+```bash
+python -m harnesses.run --env push --env-kw n_blocks=2 --harness llm_calls_tools \
+    --backend claude_cli --model haiku --tools move_to,hold --episodes 5
+python -m harnesses.run --env push --env-kw n_blocks=2 --harness llm_calls_tools \
+    --backend claude_cli --model haiku --tools move_to,hold,skill --episodes 5
+```
+
 ## Needs
-- The `llm_calls_tools` harness.
-- Small versions of each tool for the 2D envs.
+- Small versions of the other tools for the 2D envs: a grasp or contact-point predictor, a trained RL skill. Add each to `TOOL_TEXT` and `make_tool` in `harnesses/llm_calls_tools.py`.
 
 ## Public benchmark to scale up later
 RoboCasa: repeat with its kitchen tasks, which mix many skills.

@@ -1,6 +1,6 @@
 # Question 16
 
-Group E. Limits of slow thinking. State: needs a thinking-clock option and new envs (`moving_target` already has `delay_steps`).
+Group E. Limits of slow thinking. State: ready: `--think-steps N` or `--world-hz H` on `llm_every_step`, `llm_brain_small_controller` and `llm_calls_tools`; `catch_ball` and `balance_pole` are registered. A carry-an-object env is missing.
 
 ## Question
 When the world keeps moving while the LLM thinks, what is the slowest thinking time (0.05, 0.5, 5 or 20 s per decision) at which catching a ball, balancing a pole and carrying an object still succeed?
@@ -29,11 +29,19 @@ Real-Time Chunking (arXiv 2506.07339) sweeps delay for one trained model; RoboDo
 ```bash
 python -m harnesses.run --env moving_target --harness scripted --delay-steps 10 --episodes 20
 ```
-(scripted reference only)
+(scripted reference)
+
+```bash
+# the world moves 10 steps while the LLM thinks
+python -m harnesses.run --env catch_ball --harness llm_every_step --decide-every 5 \
+    --backend claude_cli --model haiku --think-steps 10 --episodes 2
+# or turn each call's real latency into steps: a 2 s answer in a 10 Hz world = 20 steps
+python -m harnesses.run --env catch_ball --harness llm_every_step --decide-every 5 \
+    --backend claude_cli --model haiku --world-hz 10 --episodes 2
+```
+Sweep `--think-steps` (or `--world-hz`) to find where success falls. Rows record `mean_delay_steps`.
 
 ## Needs
-- A thinking-clock option that turns real LLM time into world steps.
-- Registering `catch_ball` and `balance_pole` (lines in `envs/NEW-ENVS.md`).
 - A carry-an-object env.
 
 ## Public benchmark to scale up later

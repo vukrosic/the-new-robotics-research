@@ -11,4 +11,4 @@ Each track is one research question that gives a result either way. Each runs at
 | 5 | Memory vs delay | How does success fall as the delay between seeing a cue and using it grows, and do memory designs swap places at long delays? | planned |
 | 12 | [LLM vs standard training](12-llm-vs-standard-training/baseline/README.md) | Given the same demos and CPU time, can an LLM train a robot policy that beats the standard recipe? | baseline only: `bash tracks/12-llm-vs-standard-training/baseline/run.sh` |
 
-Open questions for each track are in [../IDEAS.md](../IDEAS.md). To start a planned track, follow "Add a track" in [../CONTRIBUTING.md](../CONTRIBUTING.md).
+Open questions are in [../questions/](../questions/README.md); unnumbered ideas are in [../IDEAS.md](../IDEAS.md). To start a planned track, follow "Add a track" in [../CONTRIBUTING.md](../CONTRIBUTING.md).

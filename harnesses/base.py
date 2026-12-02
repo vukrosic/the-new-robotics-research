@@ -61,3 +61,39 @@ class Harness:
 
     def run(self, env, seeds, backend=None):
         raise NotImplementedError
+
+
+class ThinkClock:
+    """The world keeps moving while the LLM thinks.
+
+    With think_steps=N, an answer to a call made at step t takes effect at step t+N; until then
+    the robot keeps doing what it did before. With world_hz=H, N is taken from each call's
+    measured latency instead: N = round(latency_s * H), so a 10 s answer in a 5 Hz world costs
+    50 steps. Both off (the default) means the world waits, as in the v0 demo.
+    """
+
+    def __init__(self, think_steps: int = 0, world_hz: float = None):
+        self.think_steps = int(think_steps or 0)
+        self.world_hz = world_hz
+
+    @property
+    def on(self):
+        return self.think_steps > 0 or bool(self.world_hz)
+
+    def delay(self, latency_s: float) -> int:
+        if self.world_hz:
+            return max(0, round(latency_s * self.world_hz))
+        return self.think_steps
+
+    def tag_parts(self):
+        parts = []
+        if self.think_steps:
+            parts.append(f"think_steps={self.think_steps}")
+        if self.world_hz:
+            parts.append(f"world_hz={self.world_hz:g}")
+        return parts
+
+    def prompt_line(self, expected_steps: int) -> str:
+        return (f"Timing: the world keeps moving while you think. Your answer takes effect about "
+                f"{expected_steps} steps after the observation you are shown, and until then the "
+                "robot keeps its previous action. Plan for where things will be, not where they are.")

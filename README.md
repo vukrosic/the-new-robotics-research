@@ -1,5 +1,7 @@
 # the-new-robotics-research
 
+English | [中文](README.zh.md)
+
 **Fable 5.2 and GPT-6.2 beat trained robot models. What is robotics research now?**
 
 Fable 5.2 (Anthropic) came out on 9 November 2026. GPT-6.2 Sol and GPT-6.2 Astra (OpenAI) came out on 17 November 2026.
@@ -40,7 +42,7 @@ The right column is the claim this repo tests, not a settled fact. [AREAS.md](AR
 | 3 | As the number of objects grows from 1 to 8, at what count does code written once stop working while step-by-step decisions still succeed? | none found | track 1, `push n_blocks` 1/2/4: code 100/100/35%, every step 100/0/0% (2 episodes) |
 | 4 | If something unexpected happens halfway through (the block gets knocked away), can code written once recover, or only an LLM that keeps watching? | none found | track 1, `knock_at=100` on push: code 20/20, every step 0/2 |
 | 5 | For the same number of successes, how many LLM calls and dollars does each way cost? | none found that compares cost per success | track 1: where both succeed (push 1 block, target speed 0.5), code once costs 35 to 140 times less per success |
-| 6 | Should the LLM step in every step, every few steps, or only when the code reports it is stuck, and which gives the most successes per LLM call? | System Switch (arXiv 2610.09683) gates a slow model in a game, not a robot | needs the `llm_brain_small_controller` harness |
+| 6 | Should the LLM step in every step, every few steps, or only when the code reports it is stuck, and which gives the most successes per LLM call? | System Switch (arXiv 2610.09683) gates a slow model in a game, not a robot | ready: `llm_brain_small_controller` (no runs yet) |
 
 ### B. What form the LLM's answer takes
 
@@ -54,8 +56,8 @@ The right column is the claim this repo tests, not a settled fact. [AREAS.md](AR
 
 | # | Question | Known | State |
 |---|---|---|---|
-| 10 | If the LLM can call a VLA with commands like "pick up the red block", does it beat both the LLM alone and the VLA alone? | AMP1 (arXiv 2611.09892): LLM agent 85.6% vs best VLA 49.2%; GR00T 2 puts an LLM agent on top of a trained model. Neither compares LLM + VLA against both alone on one task | needs the `llm_calls_tools` harness and a small trained skill |
-| 11 | Of the older methods (VLA, grasp model, motion planner, RL skill), which one helps an LLM most as a tool, and on which tasks? | Dex-S0 (arXiv 2611.38281): 3% to 63% on precision tasks once an LLM steers a learned hand controller | needs `llm_calls_tools` |
+| 10 | If the LLM can call a VLA with commands like "pick up the red block", does it beat both the LLM alone and the VLA alone? | AMP1 (arXiv 2611.09892): LLM agent 85.6% vs best VLA 49.2%; GR00T 2 puts an LLM agent on top of a trained model. Neither compares LLM + VLA against both alone on one task | ready: `llm_calls_tools`; its `skill` tool is the hand-written controller standing in for a trained skill (no runs yet) |
+| 11 | Of the older methods (VLA, grasp model, motion planner, RL skill), which one helps an LLM most as a tool, and on which tasks? | Dex-S0 (arXiv 2611.38281): 3% to 63% on precision tasks once an LLM steers a learned hand controller | ready: `llm_calls_tools` with `move_to`, `hold`, `skill`; other tools not built (no runs yet) |
 
 ### D. The LLM improving robot models
 
@@ -70,11 +72,11 @@ The right column is the claim this repo tests, not a settled fact. [AREAS.md](AR
 
 | # | Question | Known | State |
 |---|---|---|---|
-| 16 | When the world keeps moving while the LLM thinks, what is the slowest thinking time (0.05, 0.5, 5 or 20 s per decision) at which catching a ball, balancing a pole and carrying an object still succeed? | Real-Time Chunking (arXiv 2506.07339) sweeps delay for one trained model; RoboDojo pauses physics while the model thinks | envs ready: `catch_ball`, `balance_pole` and `moving_target` take `delay_steps`; the scripted controller already fails past 6 steps on `balance_pole`. Needs a thinking-clock option for LLM harnesses |
-| 17 | If the LLM is told how slow it is, can it plan ahead (aim where the ball will be) and recover the lost success? | none found for LLMs | needs 16 |
-| 18 | Which tasks always need a fast small controller under the LLM, however well it plans? | none found | needs 16 and `llm_brain_small_controller` |
+| 16 | When the world keeps moving while the LLM thinks, what is the slowest thinking time (0.05, 0.5, 5 or 20 s per decision) at which catching a ball, balancing a pole and carrying an object still succeed? | Real-Time Chunking (arXiv 2506.07339) sweeps delay for one trained model; RoboDojo pauses physics while the model thinks | envs ready: `catch_ball`, `balance_pole` and `moving_target` take `delay_steps`; the scripted controller already fails past 6 steps on `balance_pole`. LLM harnesses take `--think-steps` or `--world-hz` (no runs yet); a carry-an-object env is missing |
+| 17 | If the LLM is told how slow it is, can it plan ahead (aim where the ball will be) and recover the lost success? | none found for LLMs | ready: `--tell-delay` (no runs yet) |
+| 18 | Which tasks always need a fast small controller under the LLM, however well it plans? | none found | ready: brain harness vs every step at the same `--think-steps` (no runs yet) |
 
-Each question has its own file with a setup and a start command in [questions/](questions/README.md). More open questions are in [IDEAS.md](IDEAS.md). New ones from comments go there, with credit.
+Each question has its own file with a setup and a start command in [questions/](questions/README.md). Ideas that do not have a question file yet are in [IDEAS.md](IDEAS.md) as I1 to I16. New ones from comments go there, with credit.
 
 ## Quick start
 
@@ -119,8 +121,10 @@ Every run adds one row per episode to `results/runs.jsonl` with these fields: `m
 |---|---|---|---|---|
 | `llm_every_step` | Looks at the state and picks the next action, every `decide_every` steps | many | Astranomy, raw arm commands: 66.3% (NVIDIA, Oct 2026); 9 models sending direct arm commands to real arms (arXiv 2610.25287) | yes |
 | `llm_writes_code` | Writes a Python policy once; the code then runs with no LLM in the loop | one (or a few, if it fixes its code) | Code as Policies (arXiv 2209.07753); Pixel Code Policy (arXiv 2611.40331); Astranomy, coding agent: 74.8% | yes |
-| `llm_calls_tools` | Plans and calls tools: a VLA, a grasp predictor, a motion planner | a few per subtask | AMP1 (arXiv 2611.09892) writes its own skills; GR00T 2 puts an LLM agent on top of a trained model | planned |
-| `llm_brain_small_controller` | A slow LLM plans; a small fast controller acts between LLM calls | one per plan update | Dex-S0 (arXiv 2611.38281): 3% to 63% on precision and tool tasks once the LLM steers a learned hand controller | planned |
+| `llm_calls_tools` | Plans and calls tools; v0 has `move_to` (planner stand-in), `hold` and `skill` (a trained-skill stand-in) | a few per subtask | AMP1 (arXiv 2611.09892) writes its own skills; GR00T 2 puts an LLM agent on top of a trained model | yes, no replays |
+| `llm_brain_small_controller` | The LLM writes a small controller that runs every step, and rewrites it on a timer or when stuck | one per plan update | Dex-S0 (arXiv 2611.38281): 3% to 63% on precision and tool tasks once the LLM steers a learned hand controller | yes, no replays |
+
+Thinking clock: `--think-steps N` (or `--world-hz H`, which turns each call's measured latency into steps) lets the world move on while the LLM thinks; the robot keeps its old action until the answer lands. `--tell-delay` tells the LLM how late it is. Off by default, so the demo replays are unchanged.
 
 Two baselines sit next to these: `scripted` (a hand-written controller, in v0) and `learned_policy` (a small network trained on demonstrations, planned as a harness; the question 12 baseline already trains one).
 
@@ -128,9 +132,9 @@ Two baselines sit next to these: `scripted` (a hand-written controller, in v0) a
 
 ```
 the-new-robotics-research/
-  README.md          this file
+  README.md          this file (Chinese: README.zh.md)
   AREAS.md           the 10 old research areas: verdict, evidence, test, track
-  IDEAS.md           open questions from community discussions and the author's notes
+  IDEAS.md           ideas I1-I16 that do not have a question file yet
   LITERATURE.md      papers grouped by area: what each shows, what it leaves open
   CONTRIBUTING.md    how to add a harness, environment, track, code policy or results
   CREDITS.md         who added what

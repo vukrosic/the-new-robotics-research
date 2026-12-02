@@ -12,7 +12,7 @@ Writing code once needs one LLM call; picking every move needs dozens. If both s
 Astranomy (NVIDIA, Oct 2026): coding agent 74.8% vs raw arm commands 66.3%
 
 ## Setup
-- Env: `push` (only the robot and the block it pushes move); later `peg_slot` (new, not yet registered).
+- Env: `push` (only the robot and the block it pushes move); later `peg_slot`.
 - Harnesses: `llm_writes_code` and `llm_every_step`.
 - Sweep: `decide_every` in 1, 5, 20; model (Haiku, a mid model, a top model); 20 or more episodes each.
 

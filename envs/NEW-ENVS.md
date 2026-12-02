@@ -1,4 +1,4 @@
-# New environments (not yet registered)
+# The five newer environments
 
 Five small-scale 2D envs that follow the `envs/base.py` contract. numpy only, deterministic given the seed, each episode runs in under 5 ms on a CPU. Each file has a `scripted_policy(obs)`. Scripted success is over seeds 0-99.
 

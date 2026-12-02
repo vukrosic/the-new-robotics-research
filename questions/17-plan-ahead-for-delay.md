@@ -1,6 +1,6 @@
 # Question 17
 
-Group E. Limits of slow thinking. State: needs 16.
+Group E. Limits of slow thinking. State: ready: add `--tell-delay` to a question 16 run; it adds one prompt line saying how late the answer lands.
 
 ## Question
 If the LLM is told how slow it is, can it plan ahead (aim where the ball will be) and recover the lost success?
@@ -30,6 +30,11 @@ none found for LLMs
 python -m harnesses.run --env moving_target --harness scripted --delay-steps 10 --episodes 20
 ```
 (the `moving_target` scripted policy already extrapolates over the delay)
+
+```bash
+python -m harnesses.run --env catch_ball --harness llm_every_step --decide-every 5 \
+    --backend claude_cli --model haiku --think-steps 10 --tell-delay --episodes 2
+```
 
 ## Needs
 - Question 16 results.
