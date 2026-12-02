@@ -1,0 +1,9 @@
+# Question 12 literature (code vs trained policies)
+
+- **Pixel Code Policy** (arXiv 2611.40331, 30 Nov 2026). Shows: a coding agent writes non-neural visuomotor programs from dozens of demos; they run in under 19 ms on a CPU and beat all compared neural policies on 50 RoboTwin 2.0 tasks and 15 real tasks. Leaves open: one demo budget per task, no demo-count sweep, no list of tasks where code fails. The `llm_writes_code` harness follows its protocol (cross-demo validation, no network at inference).
+- **Poke & Wiggle** leaderboard. Shows: agents write robot code from 10 demos per environment on a real robot, 10 tasks; Fable 5.2 code reached 65% against 37% for the best end-to-end policy on 300 demos. Leaves open: where the curves cross.
+- **Demonstration-Free Robotic Control via LLM Agents** (arXiv 2601.20334). Shows: with zero demos, an LLM agent approaches VLAs trained on 100 demos or fewer. Leaves open: what happens past 100 demos.
+- **A Controlled Study of Models, Skills, Feedback, and Curriculum in Agentic Robotics** (arXiv 2611.09030). Shows: 631 configurations and 28K agent rollouts varying model, skill priors, feedback and curriculum. Leaves open: comparison with learned policies across demo counts.
+- **Code as Policies** (Liang et al., 2022, arXiv 2209.07753). Shows: an LLM writes Python that calls robot APIs, with no robot training. Leaves open: comparison with trained policies as data grows.
+- **Astranomy** (NVIDIA, Oct 2026, research.nvidia.com/labs/srl/projects/astranomy). Shows: GPT-6 Astra writing and running code scored 74.8% against 28.0% for π0.5, in simulation. Leaves open: demo counts and real robots.
+- **Data Scaling Laws in Imitation Learning** (Lin et al. 2024, arXiv id to add). Shows: how imitation success scales with demonstrations. Leaves open: the code-policy side of the comparison.

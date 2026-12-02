@@ -1,0 +1,21 @@
+{
+ "model": "claude-haiku-5-5",
+ "backend": "claude_cli",
+ "harness": "llm_writes_code",
+ "env": "moving_target",
+ "setting": "target_speed=0.0",
+ "recorded_at": "2026-12-02T20:23:14+0800",
+ "total_usd": 0.001156,
+ "calls": [
+  {
+   "i": 0,
+   "system": "You are a robotics engineer. You write short, correct Python control code. Reply with one ```python code block and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target stays still at one spot inside [0.1, 0.9] x [0.1, 0.9].\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nWrite a Python function `policy(obs)` that controls the robot for a whole episode. It is called once per step with the observation dict and must return a tuple (vx, vy).\nExample observation dict: {'step': 0, 'robot_x': 0.5982334525454348, 'robot_y': 0.37571265398518205, 'target_x': 0.5106928689875314, 'target_y': 0.5519209235031648, 'target_vx': 0.0, 'target_vy': 0.0, 'obs_delay_steps': 0}\nRules: only `math` and `numpy` (available as np) can be used; no other imports, files or printing. Module-level variables may hold state; the code is re-executed at the start of every episode. It must run fast (well under 1 ms per call).\nReply with only the code in one ```python block.",
+   "reply": "```python\nimport math\n\ndef policy(obs):\n    d = int(obs.get('obs_delay_steps', 0))\n    # Compensate for observation delay by extrapolating the target's last per-step motion.\n    tx = obs['target_x'] + obs.get('target_vx', 0.0) * d\n    ty = obs['target_y'] + obs.get('target_vy', 0.0) * d\n    dx = tx - obs['robot_x']\n    dy = ty - obs['robot_y']\n    dist = math.hypot(dx, dy)\n    if dist < 1e-12:\n        return (0.0, 0.0)\n    vmax = 0.02\n    gain = 0.5  # proportional gain: speed = 0.5 * distance, capped at vmax\n    speed = min(vmax, gain * dist)\n    return (dx / dist * speed, dy / dist * speed)\n```",
+   "tokens_in": 2497,
+   "tokens_out": 1313,
+   "usd": 0.0011557,
+   "latency_s": 11.017
+  }
+ ]
+}

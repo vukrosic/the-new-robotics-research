@@ -1,0 +1,20 @@
+{
+ "model": "claude-haiku-5-5",
+ "backend": "claude_cli",
+ "harness": "llm_writes_code",
+ "env": "moving_target",
+ "recorded_at": "2026-12-02T19:46:00+0800",
+ "total_usd": 0.001508,
+ "calls": [
+  {
+   "i": 0,
+   "system": "You are a robotics engineer. You write short, correct Python control code. Reply with one ```python code block and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.017 per step (85% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nWrite a Python function `policy(obs)` that controls the robot for a whole episode. It is called once per step with the observation dict and must return a tuple (vx, vy).\nExample observation dict: {'step': 0, 'robot_x': 0.5982334525454348, 'robot_y': 0.37571265398518205, 'target_x': 0.5106928689875314, 'target_y': 0.5519209235031648, 'target_vx': 0.0, 'target_vy': 0.0, 'obs_delay_steps': 0}\nRules: only `math` and `numpy` (available as np) can be used; no other imports, files or printing. Module-level variables may hold state; the code is re-executed at the start of every episode. It must run fast (well under 1 ms per call).\nReply with only the code in one ```python block.",
+   "reply": "```python\nimport math\n\n_vx = 0.0\n_vy = 0.0\n_LO = 0.1\n_HI = 0.9\n_MAX = 0.02\n_ALPHA = 0.3\n\n\ndef _fold(p):\n    # Reflect a position into [_LO, _HI] to match the target's bouncing box.\n    span = _HI - _LO\n    q = (p - _LO) % (2.0 * span)\n    if q > span:\n        q = 2.0 * span - q\n    return _LO + q\n\n\ndef policy(obs):\n    global _vx, _vy\n    rx = float(obs['robot_x'])\n    ry = float(obs['robot_y'])\n    tx = float(obs['target_x'])\n    ty = float(obs['target_y'])\n    tvx = float(obs['target_vx'])\n    tvy = float(obs['target_vy'])\n    d = int(obs.get('obs_delay_steps', 0))\n\n    if int(obs.get('step', 0)) == 0:\n        _vx = tvx\n        _vy = tvy\n    else:\n        # Smooth the target velocity estimate to reduce noise from random turns.\n        _vx = (1.0 - _ALPHA) * _vx + _ALPHA * tvx\n        _vy = (1.0 - _ALPHA) * _vy + _ALPHA * tvy\n\n    # Lead the target by the observation delay plus one step of robot latency.\n    lead = d + 1\n    px = _fold(tx + _vx * lead)\n    py = _fold(ty + _vy * lead)\n\n    dx = px - rx\n    dy = py - ry\n    n = math.hypot(dx, dy)\n    if n > _MAX:\n        s = _MAX / n\n        dx *= s\n        dy *= s\n    return (dx, dy)\n```",
+   "tokens_in": 2547,
+   "tokens_out": 1998,
+   "usd": 0.0015082,
+   "latency_s": 15.728
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "model": "claude-haiku-5-5",
+ "backend": "claude_cli",
+ "harness": "llm_writes_code",
+ "env": "moving_target",
+ "setting": "target_speed=1.0",
+ "recorded_at": "2026-12-02T20:23:53+0800",
+ "total_usd": 0.001595,
+ "calls": [
+  {
+   "i": 0,
+   "system": "You are a robotics engineer. You write short, correct Python control code. Reply with one ```python code block and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.02 per step (100% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nWrite a Python function `policy(obs)` that controls the robot for a whole episode. It is called once per step with the observation dict and must return a tuple (vx, vy).\nExample observation dict: {'step': 0, 'robot_x': 0.5982334525454348, 'robot_y': 0.37571265398518205, 'target_x': 0.5106928689875314, 'target_y': 0.5519209235031648, 'target_vx': 0.0, 'target_vy': 0.0, 'obs_delay_steps': 0}\nRules: only `math` and `numpy` (available as np) can be used; no other imports, files or printing. Module-level variables may hold state; the code is re-executed at the start of every episode. It must run fast (well under 1 ms per call).\nReply with only the code in one ```python block.",
+   "reply": "```python\nimport math\n\n_state = {\"vx\": 0.0, \"vy\": 0.0, \"last_step\": -1}\nV_MAX = 0.02\nLO, HI = 0.1, 0.9\nALPHA = 0.3  # EMA weight for target velocity estimate\n\n\ndef _reflect(p):\n    # Fold a position back into [LO, HI] to match the box bounce.\n    span = HI - LO\n    q = (p - LO) % (2.0 * span)\n    if q > span:\n        q = 2.0 * span - q\n    return LO + q\n\n\ndef policy(obs):\n    s = int(obs[\"step\"])\n    if s <= 0 or s < _state[\"last_step\"]:\n        _state[\"vx\"] = 0.0\n        _state[\"vy\"] = 0.0\n    _state[\"last_step\"] = s\n\n    _state[\"vx\"] = (1.0 - ALPHA) * _state[\"vx\"] + ALPHA * float(obs[\"target_vx\"])\n    _state[\"vy\"] = (1.0 - ALPHA) * _state[\"vy\"] + ALPHA * float(obs[\"target_vy\"])\n\n    rx, ry = float(obs[\"robot_x\"]), float(obs[\"robot_y\"])\n    tx, ty = float(obs[\"target_x\"]), float(obs[\"target_y\"])\n    vx, vy = _state[\"vx\"], _state[\"vy\"]\n    d = float(obs[\"obs_delay_steps\"])\n\n    # Intercept point: predict target at time d + t, where t is the robot's flight time.\n    t = 0.0\n    ax, ay = tx, ty\n    for _ in range(5):\n        ax = _reflect(tx + vx * (d + t))\n        ay = _reflect(ty + vy * (d + t))\n        t = math.hypot(ax - rx, ay - ry) / V_MAX\n\n    dx, dy = ax - rx, ay - ry\n    n = math.hypot(dx, dy)\n    if n > V_MAX:\n        dx *= V_MAX / n\n        dy *= V_MAX / n\n    return (float(dx), float(dy))\n```",
+   "tokens_in": 2550,
+   "tokens_out": 2171,
+   "usd": 0.0015953,
+   "latency_s": 14.913
+  }
+ ]
+}

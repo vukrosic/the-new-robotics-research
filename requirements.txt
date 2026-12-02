@@ -1,0 +1,2 @@
+numpy>=1.26
+# optional: matplotlib (only for tracks/12-llm-vs-standard-training/baseline/results/sweep.png)

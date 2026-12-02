@@ -1,0 +1,211 @@
+{
+ "model": "claude-haiku-5-5",
+ "backend": "claude_cli",
+ "harness": "llm_every_step",
+ "env": "moving_target",
+ "setting": "target_speed=0.5",
+ "recorded_at": "2026-12-02T20:44:59+0800",
+ "total_usd": 0.019376,
+ "calls": [
+  {
+   "i": 0,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nCurrent observation: step=0, robot_x=0.7213, robot_y=0.3481, target_x=0.5685, target_y=0.3849, target_vx=0.0000, target_vy=0.0000, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": -0.0078, \"vy\": 0.0019}",
+   "tokens_in": 2462,
+   "tokens_out": 533,
+   "usd": 0.0007587000000000001,
+   "latency_s": 11.751
+  },
+  {
+   "i": 1,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=0, robot_x=0.7213, robot_y=0.3481, target_x=0.5685, target_y=0.3849, target_vx=0.0000, target_vy=0.0000, obs_delay_steps=0 -> action {\"vx\": -0.0078, \"vy\": 0.0019}\n\nCurrent observation: step=20, robot_x=0.5653, robot_y=0.3861, target_x=0.7636, target_y=0.4102, target_vx=0.0099, target_vy=-0.0017, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": 0.015, \"vy\": 0.0015}",
+   "tokens_in": 2589,
+   "tokens_out": 559,
+   "usd": 0.0007971,
+   "latency_s": 12.191
+  },
+  {
+   "i": 2,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=0, robot_x=0.7213, robot_y=0.3481, target_x=0.5685, target_y=0.3849, target_vx=0.0000, target_vy=0.0000, obs_delay_steps=0 -> action {\"vx\": -0.0078, \"vy\": 0.0019}\n- obs: step=20, robot_x=0.5653, robot_y=0.3861, target_x=0.7636, target_y=0.4102, target_vx=0.0099, target_vy=-0.0017, obs_delay_steps=0 -> action {\"vx\": 0.0150, \"vy\": 0.0015}\n\nCurrent observation: step=40, robot_x=0.8653, robot_y=0.4161, target_x=0.8438, target_y=0.3506, target_vx=-0.0089, target_vy=-0.0045, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": -0.0078, \"vy\": -0.0068}",
+   "tokens_in": 2694,
+   "tokens_out": 675,
+   "usd": 0.0008761,
+   "latency_s": 9.013
+  },
+  {
+   "i": 3,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=0, robot_x=0.7213, robot_y=0.3481, target_x=0.5685, target_y=0.3849, target_vx=0.0000, target_vy=0.0000, obs_delay_steps=0 -> action {\"vx\": -0.0078, \"vy\": 0.0019}\n- obs: step=20, robot_x=0.5653, robot_y=0.3861, target_x=0.7636, target_y=0.4102, target_vx=0.0099, target_vy=-0.0017, obs_delay_steps=0 -> action {\"vx\": 0.0150, \"vy\": 0.0015}\n- obs: step=40, robot_x=0.8653, robot_y=0.4161, target_x=0.8438, target_y=0.3506, target_vx=-0.0089, target_vy=-0.0045, obs_delay_steps=0 -> action {\"vx\": -0.0078, \"vy\": -0.0068}\n\nCurrent observation: step=60, robot_x=0.7093, robot_y=0.2801, target_x=0.7405, target_y=0.1873, target_vx=-0.0030, target_vy=-0.0096, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": -0.001, \"vy\": -0.007}",
+   "tokens_in": 2796,
+   "tokens_out": 758,
+   "usd": 0.000938,
+   "latency_s": 9.794
+  },
+  {
+   "i": 4,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=20, robot_x=0.5653, robot_y=0.3861, target_x=0.7636, target_y=0.4102, target_vx=0.0099, target_vy=-0.0017, obs_delay_steps=0 -> action {\"vx\": 0.0150, \"vy\": 0.0015}\n- obs: step=40, robot_x=0.8653, robot_y=0.4161, target_x=0.8438, target_y=0.3506, target_vx=-0.0089, target_vy=-0.0045, obs_delay_steps=0 -> action {\"vx\": -0.0078, \"vy\": -0.0068}\n- obs: step=60, robot_x=0.7093, robot_y=0.2801, target_x=0.7405, target_y=0.1873, target_vx=-0.0030, target_vy=-0.0096, obs_delay_steps=0 -> action {\"vx\": -0.0010, \"vy\": -0.0070}\n\nCurrent observation: step=80, robot_x=0.6893, robot_y=0.1401, target_x=0.6881, target_y=0.2241, target_vx=-0.0044, target_vy=0.0090, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": -0.004, \"vy\": 0.008}",
+   "tokens_in": 2799,
+   "tokens_out": 451,
+   "usd": 0.0007851000000000001,
+   "latency_s": 7.63
+  },
+  {
+   "i": 5,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=40, robot_x=0.8653, robot_y=0.4161, target_x=0.8438, target_y=0.3506, target_vx=-0.0089, target_vy=-0.0045, obs_delay_steps=0 -> action {\"vx\": -0.0078, \"vy\": -0.0068}\n- obs: step=60, robot_x=0.7093, robot_y=0.2801, target_x=0.7405, target_y=0.1873, target_vx=-0.0030, target_vy=-0.0096, obs_delay_steps=0 -> action {\"vx\": -0.0010, \"vy\": -0.0070}\n- obs: step=80, robot_x=0.6893, robot_y=0.1401, target_x=0.6881, target_y=0.2241, target_vx=-0.0044, target_vy=0.0090, obs_delay_steps=0 -> action {\"vx\": -0.0040, \"vy\": 0.0080}\n\nCurrent observation: step=100, robot_x=0.6093, robot_y=0.3001, target_x=0.5737, target_y=0.3863, target_vx=-0.0068, target_vy=0.0074, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": -0.0086, \"vy\": 0.0117}",
+   "tokens_in": 2793,
+   "tokens_out": 813,
+   "usd": 0.0009649000000000001,
+   "latency_s": 9.539
+  },
+  {
+   "i": 6,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=60, robot_x=0.7093, robot_y=0.2801, target_x=0.7405, target_y=0.1873, target_vx=-0.0030, target_vy=-0.0096, obs_delay_steps=0 -> action {\"vx\": -0.0010, \"vy\": -0.0070}\n- obs: step=80, robot_x=0.6893, robot_y=0.1401, target_x=0.6881, target_y=0.2241, target_vx=-0.0044, target_vy=0.0090, obs_delay_steps=0 -> action {\"vx\": -0.0040, \"vy\": 0.0080}\n- obs: step=100, robot_x=0.6093, robot_y=0.3001, target_x=0.5737, target_y=0.3863, target_vx=-0.0068, target_vy=0.0074, obs_delay_steps=0 -> action {\"vx\": -0.0086, \"vy\": 0.0117}\n\nCurrent observation: step=120, robot_x=0.4373, robot_y=0.5341, target_x=0.4706, target_y=0.5562, target_vx=-0.0058, target_vy=0.0081, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": -0.0040, \"vy\": 0.0090}",
+   "tokens_in": 2799,
+   "tokens_out": 758,
+   "usd": 0.0009386,
+   "latency_s": 12.208
+  },
+  {
+   "i": 7,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=80, robot_x=0.6893, robot_y=0.1401, target_x=0.6881, target_y=0.2241, target_vx=-0.0044, target_vy=0.0090, obs_delay_steps=0 -> action {\"vx\": -0.0040, \"vy\": 0.0080}\n- obs: step=100, robot_x=0.6093, robot_y=0.3001, target_x=0.5737, target_y=0.3863, target_vx=-0.0068, target_vy=0.0074, obs_delay_steps=0 -> action {\"vx\": -0.0086, \"vy\": 0.0117}\n- obs: step=120, robot_x=0.4373, robot_y=0.5341, target_x=0.4706, target_y=0.5562, target_vx=-0.0058, target_vy=0.0081, obs_delay_steps=0 -> action {\"vx\": -0.0040, \"vy\": 0.0090}\n\nCurrent observation: step=140, robot_x=0.3573, robot_y=0.7141, target_x=0.3612, target_y=0.7231, target_vx=-0.0063, target_vy=0.0078, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": -0.0061, \"vy\": 0.0083}",
+   "tokens_in": 2798,
+   "tokens_out": 1135,
+   "usd": 0.0011269000000000001,
+   "latency_s": 10.607
+  },
+  {
+   "i": 8,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=100, robot_x=0.6093, robot_y=0.3001, target_x=0.5737, target_y=0.3863, target_vx=-0.0068, target_vy=0.0074, obs_delay_steps=0 -> action {\"vx\": -0.0086, \"vy\": 0.0117}\n- obs: step=120, robot_x=0.4373, robot_y=0.5341, target_x=0.4706, target_y=0.5562, target_vx=-0.0058, target_vy=0.0081, obs_delay_steps=0 -> action {\"vx\": -0.0040, \"vy\": 0.0090}\n- obs: step=140, robot_x=0.3573, robot_y=0.7141, target_x=0.3612, target_y=0.7231, target_vx=-0.0063, target_vy=0.0078, obs_delay_steps=0 -> action {\"vx\": -0.0061, \"vy\": 0.0083}\n\nCurrent observation: step=160, robot_x=0.2353, robot_y=0.8801, target_x=0.2422, target_y=0.8812, target_vx=-0.0029, target_vy=0.0096, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": -0.0029, \"vy\": -0.006}",
+   "tokens_in": 2794,
+   "tokens_out": 2227,
+   "usd": 0.0016720999999999997,
+   "latency_s": 16.899
+  },
+  {
+   "i": 9,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=120, robot_x=0.4373, robot_y=0.5341, target_x=0.4706, target_y=0.5562, target_vx=-0.0058, target_vy=0.0081, obs_delay_steps=0 -> action {\"vx\": -0.0040, \"vy\": 0.0090}\n- obs: step=140, robot_x=0.3573, robot_y=0.7141, target_x=0.3612, target_y=0.7231, target_vx=-0.0063, target_vy=0.0078, obs_delay_steps=0 -> action {\"vx\": -0.0061, \"vy\": 0.0083}\n- obs: step=160, robot_x=0.2353, robot_y=0.8801, target_x=0.2422, target_y=0.8812, target_vx=-0.0029, target_vy=0.0096, obs_delay_steps=0 -> action {\"vx\": -0.0029, \"vy\": -0.0060}\n\nCurrent observation: step=180, robot_x=0.1773, robot_y=0.7601, target_x=0.2016, target_y=0.7052, target_vx=-0.0018, target_vy=-0.0098, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": 0.0, \"vy\": -0.0095}",
+   "tokens_in": 2795,
+   "tokens_out": 880,
+   "usd": 0.0009988,
+   "latency_s": 10.565
+  },
+  {
+   "i": 10,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nCurrent observation: step=0, robot_x=0.4525, robot_y=0.9472, target_x=0.5059, target_y=0.7252, target_vx=0.0000, target_vy=0.0000, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": 0.0017, \"vy\": -0.0073}",
+   "tokens_in": 2468,
+   "tokens_out": 446,
+   "usd": 0.0007164,
+   "latency_s": 7.815
+  },
+  {
+   "i": 11,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=0, robot_x=0.4525, robot_y=0.9472, target_x=0.5059, target_y=0.7252, target_vx=0.0000, target_vy=0.0000, obs_delay_steps=0 -> action {\"vx\": 0.0017, \"vy\": -0.0073}\n\nCurrent observation: step=20, robot_x=0.4865, robot_y=0.8012, target_x=0.6278, target_y=0.8837, target_vx=0.0062, target_vy=0.0078, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": 0.0125, \"vy\": 0.0035}",
+   "tokens_in": 2586,
+   "tokens_out": 691,
+   "usd": 0.0008625,
+   "latency_s": 8.773
+  },
+  {
+   "i": 12,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=0, robot_x=0.4525, robot_y=0.9472, target_x=0.5059, target_y=0.7252, target_vx=0.0000, target_vy=0.0000, obs_delay_steps=0 -> action {\"vx\": 0.0017, \"vy\": -0.0073}\n- obs: step=20, robot_x=0.4865, robot_y=0.8012, target_x=0.6278, target_y=0.8837, target_vx=0.0062, target_vy=0.0078, obs_delay_steps=0 -> action {\"vx\": 0.0125, \"vy\": 0.0035}\n\nCurrent observation: step=40, robot_x=0.7365, robot_y=0.8712, target_x=0.7391, target_y=0.7495, target_vx=0.0049, target_vy=-0.0087, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": 0.004, \"vy\": -0.009}",
+   "tokens_in": 2689,
+   "tokens_out": 613,
+   "usd": 0.0008441000000000001,
+   "latency_s": 9.167
+  },
+  {
+   "i": 13,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=0, robot_x=0.4525, robot_y=0.9472, target_x=0.5059, target_y=0.7252, target_vx=0.0000, target_vy=0.0000, obs_delay_steps=0 -> action {\"vx\": 0.0017, \"vy\": -0.0073}\n- obs: step=20, robot_x=0.4865, robot_y=0.8012, target_x=0.6278, target_y=0.8837, target_vx=0.0062, target_vy=0.0078, obs_delay_steps=0 -> action {\"vx\": 0.0125, \"vy\": 0.0035}\n- obs: step=40, robot_x=0.7365, robot_y=0.8712, target_x=0.7391, target_y=0.7495, target_vx=0.0049, target_vy=-0.0087, obs_delay_steps=0 -> action {\"vx\": 0.0040, \"vy\": -0.0090}\n\nCurrent observation: step=60, robot_x=0.8165, robot_y=0.6912, target_x=0.8035, target_y=0.5605, target_vx=0.0023, target_vy=-0.0097, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": 0.002, \"vy\": -0.015}",
+   "tokens_in": 2792,
+   "tokens_out": 888,
+   "usd": 0.0010022,
+   "latency_s": 13.253
+  },
+  {
+   "i": 14,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=20, robot_x=0.4865, robot_y=0.8012, target_x=0.6278, target_y=0.8837, target_vx=0.0062, target_vy=0.0078, obs_delay_steps=0 -> action {\"vx\": 0.0125, \"vy\": 0.0035}\n- obs: step=40, robot_x=0.7365, robot_y=0.8712, target_x=0.7391, target_y=0.7495, target_vx=0.0049, target_vy=-0.0087, obs_delay_steps=0 -> action {\"vx\": 0.0040, \"vy\": -0.0090}\n- obs: step=60, robot_x=0.8165, robot_y=0.6912, target_x=0.8035, target_y=0.5605, target_vx=0.0023, target_vy=-0.0097, obs_delay_steps=0 -> action {\"vx\": 0.0020, \"vy\": -0.0150}\n\nCurrent observation: step=80, robot_x=0.8565, robot_y=0.3912, target_x=0.8040, target_y=0.3613, target_vx=-0.0013, target_vy=-0.0099, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": -0.0039, \"vy\": -0.0114}",
+   "tokens_in": 2798,
+   "tokens_out": 921,
+   "usd": 0.0010199,
+   "latency_s": 9.412
+  },
+  {
+   "i": 15,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=40, robot_x=0.7365, robot_y=0.8712, target_x=0.7391, target_y=0.7495, target_vx=0.0049, target_vy=-0.0087, obs_delay_steps=0 -> action {\"vx\": 0.0040, \"vy\": -0.0090}\n- obs: step=60, robot_x=0.8165, robot_y=0.6912, target_x=0.8035, target_y=0.5605, target_vx=0.0023, target_vy=-0.0097, obs_delay_steps=0 -> action {\"vx\": 0.0020, \"vy\": -0.0150}\n- obs: step=80, robot_x=0.8565, robot_y=0.3912, target_x=0.8040, target_y=0.3613, target_vx=-0.0013, target_vy=-0.0099, obs_delay_steps=0 -> action {\"vx\": -0.0039, \"vy\": -0.0114}\n\nCurrent observation: step=100, robot_x=0.7785, robot_y=0.1632, target_x=0.7511, target_y=0.1687, target_vx=-0.0038, target_vy=-0.0093, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": -0.0040, \"vy\": -0.0005}",
+   "tokens_in": 2798,
+   "tokens_out": 481,
+   "usd": 0.0007999000000000001,
+   "latency_s": 8.858
+  },
+  {
+   "i": 16,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=60, robot_x=0.8165, robot_y=0.6912, target_x=0.8035, target_y=0.5605, target_vx=0.0023, target_vy=-0.0097, obs_delay_steps=0 -> action {\"vx\": 0.0020, \"vy\": -0.0150}\n- obs: step=80, robot_x=0.8565, robot_y=0.3912, target_x=0.8040, target_y=0.3613, target_vx=-0.0013, target_vy=-0.0099, obs_delay_steps=0 -> action {\"vx\": -0.0039, \"vy\": -0.0114}\n- obs: step=100, robot_x=0.7785, robot_y=0.1632, target_x=0.7511, target_y=0.1687, target_vx=-0.0038, target_vy=-0.0093, obs_delay_steps=0 -> action {\"vx\": -0.0040, \"vy\": -0.0005}\n\nCurrent observation: step=120, robot_x=0.6985, robot_y=0.1532, target_x=0.6785, target_y=0.2245, target_vx=-0.0034, target_vy=0.0094, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": -0.0044, \"vy\": 0.0130}",
+   "tokens_in": 2801,
+   "tokens_out": 1014,
+   "usd": 0.0010669999999999998,
+   "latency_s": 10.328
+  },
+  {
+   "i": 17,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=80, robot_x=0.8565, robot_y=0.3912, target_x=0.8040, target_y=0.3613, target_vx=-0.0013, target_vy=-0.0099, obs_delay_steps=0 -> action {\"vx\": -0.0039, \"vy\": -0.0114}\n- obs: step=100, robot_x=0.7785, robot_y=0.1632, target_x=0.7511, target_y=0.1687, target_vx=-0.0038, target_vy=-0.0093, obs_delay_steps=0 -> action {\"vx\": -0.0040, \"vy\": -0.0005}\n- obs: step=120, robot_x=0.6985, robot_y=0.1532, target_x=0.6785, target_y=0.2245, target_vx=-0.0034, target_vy=0.0094, obs_delay_steps=0 -> action {\"vx\": -0.0044, \"vy\": 0.0130}\n\nCurrent observation: step=140, robot_x=0.6105, robot_y=0.4132, target_x=0.6499, target_y=0.4200, target_vx=0.0016, target_vy=0.0099, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": 0.0036, \"vy\": 0.0103}",
+   "tokens_in": 2800,
+   "tokens_out": 932,
+   "usd": 0.0010258,
+   "latency_s": 9.317
+  },
+  {
+   "i": 18,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=100, robot_x=0.7785, robot_y=0.1632, target_x=0.7511, target_y=0.1687, target_vx=-0.0038, target_vy=-0.0093, obs_delay_steps=0 -> action {\"vx\": -0.0040, \"vy\": -0.0005}\n- obs: step=120, robot_x=0.6985, robot_y=0.1532, target_x=0.6785, target_y=0.2245, target_vx=-0.0034, target_vy=0.0094, obs_delay_steps=0 -> action {\"vx\": -0.0044, \"vy\": 0.0130}\n- obs: step=140, robot_x=0.6105, robot_y=0.4132, target_x=0.6499, target_y=0.4200, target_vx=0.0016, target_vy=0.0099, obs_delay_steps=0 -> action {\"vx\": 0.0036, \"vy\": 0.0103}\n\nCurrent observation: step=160, robot_x=0.6825, robot_y=0.6192, target_x=0.7312, target_y=0.5996, target_vx=0.0067, target_vy=0.0074, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": 0.0092, \"vy\": 0.0064}",
+   "tokens_in": 2794,
+   "tokens_out": 612,
+   "usd": 0.0008646000000000001,
+   "latency_s": 8.45
+  },
+  {
+   "i": 19,
+   "system": "You are a robot controller. You read a task and the current observation and reply with exactly one JSON object and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nControl loop: every 20 steps you see the current observation and choose one action. That action is repeated for the next 20 steps, so at full speed the robot moves 0.40 units before you choose again. Use a smaller speed when you need to move less than that.\n\nYour recent decisions (oldest first):\n- obs: step=120, robot_x=0.6985, robot_y=0.1532, target_x=0.6785, target_y=0.2245, target_vx=-0.0034, target_vy=0.0094, obs_delay_steps=0 -> action {\"vx\": -0.0044, \"vy\": 0.0130}\n- obs: step=140, robot_x=0.6105, robot_y=0.4132, target_x=0.6499, target_y=0.4200, target_vx=0.0016, target_vy=0.0099, obs_delay_steps=0 -> action {\"vx\": 0.0036, \"vy\": 0.0103}\n- obs: step=160, robot_x=0.6825, robot_y=0.6192, target_x=0.7312, target_y=0.5996, target_vx=0.0067, target_vy=0.0074, obs_delay_steps=0 -> action {\"vx\": 0.0092, \"vy\": 0.0064}\n\nCurrent observation: step=180, robot_x=0.8665, robot_y=0.7472, target_x=0.8646, target_y=0.7485, target_vx=0.0066, target_vy=0.0075, obs_delay_steps=0\n\nReply with only a JSON object like {\"vx\": 0.01, \"vy\": -0.005}.",
+   "reply": "{\"vx\": 0.0004, \"vy\": 0.0056}",
+   "tokens_in": 2791,
+   "tokens_out": 1518,
+   "usd": 0.001317,
+   "latency_s": 13.987
+  }
+ ]
+}

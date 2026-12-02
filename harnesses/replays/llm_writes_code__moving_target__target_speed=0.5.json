@@ -1,0 +1,21 @@
+{
+ "model": "claude-haiku-5-5",
+ "backend": "claude_cli",
+ "harness": "llm_writes_code",
+ "env": "moving_target",
+ "setting": "target_speed=0.5",
+ "recorded_at": "2026-12-02T20:23:38+0800",
+ "total_usd": 0.001356,
+ "calls": [
+  {
+   "i": 0,
+   "system": "You are a robotics engineer. You write short, correct Python control code. Reply with one ```python code block and nothing else.",
+   "prompt": "Task: MOVING TARGET. A 2D world spans x in [0, 1] and y in [0, 1] (+x right, +y up).\n- The robot is a point you control by velocity.\n- A target moves on a smooth, randomly turning path at speed 0.01 per step (50% of the robot's max speed), staying inside [0.1, 0.9] x [0.1, 0.9] and bouncing off that box. Its future path is not known in advance.\nObservation fields: step (int), robot_x, robot_y, target_x, target_y, target_vx, target_vy (the target's movement over its last step), obs_delay_steps (int).\nAction: (vx, vy) = robot displacement per step. If sqrt(vx^2+vy^2) exceeds 0.02, the action is scaled down to speed 0.02.\nScore: fraction of the last 150 of 200 steps in which the robot is within 0.06 of the target. Success: score >= 0.5.\n\nWrite a Python function `policy(obs)` that controls the robot for a whole episode. It is called once per step with the observation dict and must return a tuple (vx, vy).\nExample observation dict: {'step': 0, 'robot_x': 0.5982334525454348, 'robot_y': 0.37571265398518205, 'target_x': 0.5106928689875314, 'target_y': 0.5519209235031648, 'target_vx': 0.0, 'target_vy': 0.0, 'obs_delay_steps': 0}\nRules: only `math` and `numpy` (available as np) can be used; no other imports, files or printing. Module-level variables may hold state; the code is re-executed at the start of every episode. It must run fast (well under 1 ms per call).\nReply with only the code in one ```python block.",
+   "reply": "```python\nimport math\nimport numpy as np\n\n_vx_est = 0.0\n_vy_est = 0.0\n_init = False\n\nMAX_SPEED = 0.02\nLO, HI = 0.1, 0.9\n\ndef policy(obs):\n    global _vx_est, _vy_est, _init\n\n    rx = float(obs['robot_x'])\n    ry = float(obs['robot_y'])\n    tx = float(obs['target_x'])\n    ty = float(obs['target_y'])\n    tvx = float(obs['target_vx'])\n    tvy = float(obs['target_vy'])\n    delay = int(obs.get('obs_delay_steps', 0))\n\n    # Smoothed target velocity estimate (target path turns smoothly).\n    if not _init or int(obs.get('step', 0)) == 0:\n        _vx_est = tvx\n        _vy_est = tvy\n        _init = True\n    else:\n        _vx_est = 0.5 * _vx_est + 0.5 * tvx\n        _vy_est = 0.5 * _vy_est + 0.5 * tvy\n\n    # Extrapolate target position over observation delay plus one step\n    # of robot response, then keep the prediction inside the target box.\n    lead = delay + 1\n    px = min(max(tx + _vx_est * lead, LO), HI)\n    py = min(max(ty + _vy_est * lead, LO), HI)\n\n    dx = px - rx\n    dy = py - ry\n    dist = math.sqrt(dx * dx + dy * dy)\n\n    if dist > MAX_SPEED:\n        scale = MAX_SPEED / dist\n        return (dx * scale, dy * scale)\n    return (dx, dy)\n```",
+   "tokens_in": 2547,
+   "tokens_out": 1694,
+   "usd": 0.0013562000000000001,
+   "latency_s": 18.031
+  }
+ ]
+}
