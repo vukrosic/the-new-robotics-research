@@ -12,6 +12,17 @@ LLMs that were never trained on robot data now beat trained robot models on publ
 
 The 7 environments (red disc = the robot). Each one runs in under a second on a CPU and has a knob that makes it harder: number of blocks, target speed, slot clearance, thinking delay, view radius, memory delay. Animated versions: [push](assets/push.gif), [moving_target](assets/moving_target.gif), [peg_slot](assets/peg_slot.gif), [catch_ball](assets/catch_ball.gif), [balance_pole](assets/balance_pole.gif), [hidden_goal](assets/hidden_goal.gif), [shell_game](assets/shell_game.gif). Redraw them with `python assets/make_gifs.py`.
 
+## Write the paper with us
+
+We are writing one community paper on how an LLM should control a robot: Program, Train, Drive or Edit the weights. Pick an idea, run it with `python -m speedruns.rerun`, and post your score and GIF in a group. Contributors become co-authors or are acknowledged. First preprint: December 8, 2026. Start at [speedruns/README.md](speedruns/README.md).
+
+| Group | Language | How to join |
+|---|---|---|
+| Discord | English | https://discord.gg/6AbXGpKTwN |
+| WeChat 微信群 | 中文 | Message us on Discord or X for an invite |
+| Douyin 抖音群 | 中文 | Message us on Discord or X for an invite |
+| X | English | https://x.com/VukRosic99 |
+
 ## Before and after 17 November 2026
 
 | Before: what robotics research worked on | After |

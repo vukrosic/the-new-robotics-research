@@ -14,6 +14,17 @@ Fable 5.2（Anthropic）于 2026 年 11 月 9 日发布，GPT-6.2 Sol 和 GPT-6.
 
 7 个小环境（红色圆点是机器人）。每个在 CPU 上不到一秒就能跑完，并且都有一个调难度的旋钮：方块数量、目标速度、插槽间隙、思考延迟、视野半径、记忆延迟。
 
+## 一起写论文
+
+我们正在写一篇社区论文：大模型应该怎样控制机器人？写代码、训练模型、实时决策，还是直接改权重。选一个点子，用 `python -m speedruns.rerun` 跑起来，在群里分享分数和动图。贡献者成为论文合著者，或写进致谢。第一版预印本：2026 年 12 月 8 日。从 [speedruns/README.md](speedruns/README.md) 开始。
+
+| 群 | 语言 | 加入方式 |
+|---|---|---|
+| 微信群 WeChat | 中文 | 在 Discord 或 X 私信我们，获取邀请 |
+| 抖音群 Douyin | 中文 | 在 Discord 或 X 私信我们，获取邀请 |
+| Discord | 英文 | https://discord.gg/6AbXGpKTwN |
+| X | 英文 | https://x.com/VukRosic99 |
+
 ## 研究问题
 
 完整列表和每个问题的设置、启动命令见 [questions/](questions/README.md)。还没写成问题文件的想法在 [IDEAS.md](IDEAS.md)（I1 到 I16）。
