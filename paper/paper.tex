@@ -1,0 +1,78 @@
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{stfloats}
+
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+% Anonymous submission mode
+\usepackage{icml2026}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+% Empty section headings: allow a column break between consecutive headings
+\makeatletter
+\newcommand{\emptysection}[1]{\section{#1}\par\@nobreakfalse\everypar{}}
+\makeatother
+\raggedbottom
+
+\icmltitlerunning{Program, Train, or Drive: Choosing How an LLM Controls a Robot}
+
+\begin{document}
+
+\twocolumn[
+  \icmltitle{Program, Train, or Drive: Choosing How an LLM Controls a Robot}
+
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anon@example.com}
+
+  \icmlkeywords{Large Language Models, Robotics, Control}
+
+  \vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{figure*}[b]
+  \centering
+    \begin{minipage}{0.54\textwidth}
+      \centering
+      \includegraphics[height=1.75in]{figures/program_vs_drive.png}\\
+      {\small (a) Program vs drive}
+    \end{minipage}\hfill
+    \begin{minipage}{0.44\textwidth}
+      \centering
+      \includegraphics[height=1.75in]{figures/demos_vs_code.png}\\
+      {\small (b) Train vs program}
+    \end{minipage}
+    \vskip 0.08in
+    \parbox{\textwidth}{\small\textbf{Figure 1.} \textbf{(a)} Success rate of Claude Haiku on six task settings. \emph{Program}: the LLM writes the controller once (20 episodes per setting). \emph{Drive}: the LLM chooses the robot's actions while it runs (2 episodes per setting). Driving fails when the task has more objects, a disturbance or a fast-moving target. \textbf{(b)} A small neural policy trained by behaviour cloning needs about 100 expert demonstrations to match the controller the LLM wrote with none (push task, 50 episodes per point).}
+  \end{figure*}
+
+\begin{abstract}
+Large language models (LLMs) can control robots in three ways. They can program a controller once before execution, train a neural policy from demonstrations, or drive the robot by choosing its actions online while it runs. Prior work evaluates these approaches in isolation, so it is unclear which to choose in a given situation and how to make them work together. We compare them in simulated robot tasks while varying task complexity, physical disturbances and unexpected hardware faults [TODO: 3D and more complex simulations], and we build rules both for choosing between them and for combining them. LLM-written controllers by Claude Haiku [TODO: Opus, Fable, Sol, Astra] solve the settings of our small tasks reliably [TODO: bigger tasks]. Driving fails whenever the environment changes faster than the LLM can respond. Trained policies need many demonstrations to match a program written with none, and programs fail mainly on surprises absent from the task description. The best approach therefore depends on how fast the environment changes relative to LLM latency, whether surprises can be anticipated, and how much demonstration data is available. We also investigate a fourth approach, in which the LLM writes or edits the policy network's weights directly instead of, or in addition to, training. We argue it is the most promising direction [TODO: results].
+\end{abstract}
+
+\emptysection{Introduction}
+
+\emptysection{Related Work}
+
+\emptysection{Method}
+
+\emptysection{Experiments}
+
+\emptysection{Results}
+
+\emptysection{Discussion}
+
+\section*{References}
+
+\end{document}
