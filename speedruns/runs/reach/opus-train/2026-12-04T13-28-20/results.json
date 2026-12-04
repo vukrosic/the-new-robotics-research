@@ -1,0 +1,30 @@
+{
+ "task": "reach",
+ "method": "opus-train",
+ "date": "2026-12-04T13-28-20",
+ "record_eligible": true,
+ "score": 1.0,
+ "successes": 100,
+ "episodes": 100,
+ "ms_per_action": 0.016,
+ "steps_lost_to_latency": 0,
+ "clock": "real",
+ "time_s": 122.2,
+ "price_usd": 0.2149,
+ "price_setup_usd": 0.2149,
+ "price_eval_usd": 0.0,
+ "compute_cpu_s": 33.7,
+ "llm_calls": 1,
+ "tokens_in": 2622,
+ "tokens_out": 9699,
+ "llms": [
+  "claude-opus-5-5"
+ ],
+ "tags": [
+  "train"
+ ],
+ "hardware": "Apple M4",
+ "commit": "2e05565",
+ "error": null,
+ "command": "python -m speedruns.rerun --task reach --method opus-train"
+}

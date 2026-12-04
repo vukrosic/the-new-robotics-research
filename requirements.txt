@@ -1,2 +1,7 @@
 numpy>=1.26
+# speedruns/ (the benchmark): versions it was tested with
+mujoco==4.1.0
+gymnasium==1.4.0
+gymnasium-robotics==1.4.2
+torch>=2.2
 # optional: matplotlib (only for tracks/12-llm-vs-standard-training/baseline/results/sweep.png)

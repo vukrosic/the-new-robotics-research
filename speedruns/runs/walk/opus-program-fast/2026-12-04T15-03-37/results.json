@@ -1,0 +1,32 @@
+{
+ "task": "walk",
+ "task_version": 1,
+ "method": "opus-program-fast",
+ "date": "2026-12-04T15-03-37",
+ "record_eligible": true,
+ "score": 0.0,
+ "successes": 0,
+ "episodes": 100,
+ "ms_per_action": 0.007,
+ "steps_lost_to_latency": 0,
+ "clock": "real",
+ "policy_setup_s": 0.0,
+ "time_s": 47.9,
+ "price_usd": 0.1031,
+ "price_setup_usd": 0.1031,
+ "price_eval_usd": 0.0,
+ "compute_cpu_s": 0.1,
+ "llm_calls": 1,
+ "tokens_in": 2861,
+ "tokens_out": 4012,
+ "llms": [
+  "claude-opus-5-5"
+ ],
+ "tags": [
+  "program"
+ ],
+ "hardware": "Apple M4",
+ "commit": "2e05565",
+ "error": null,
+ "command": "python -m speedruns.rerun --task walk --method opus-program-fast"
+}

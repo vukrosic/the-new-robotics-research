@@ -1,0 +1,30 @@
+{
+ "task": "reach",
+ "method": "opus-drive",
+ "date": "2026-12-04T13-30-31",
+ "record_eligible": false,
+ "score": 0.0,
+ "successes": 0,
+ "episodes": 10,
+ "ms_per_action": 10768.233,
+ "steps_lost_to_latency": 500,
+ "clock": "real",
+ "time_s": 0.0,
+ "price_usd": 0.3099,
+ "price_setup_usd": 0.0,
+ "price_eval_usd": 0.3099,
+ "compute_cpu_s": 0.0,
+ "llm_calls": 10,
+ "tokens_in": 25985,
+ "tokens_out": 5105,
+ "llms": [
+  "claude-opus-5-5"
+ ],
+ "tags": [
+  "drive"
+ ],
+ "hardware": "Apple M4",
+ "commit": "2e05565",
+ "error": null,
+ "command": "python -m speedruns.rerun --task reach --method opus-drive --seeds 10"
+}

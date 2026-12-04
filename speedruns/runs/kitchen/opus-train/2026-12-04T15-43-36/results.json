@@ -1,0 +1,35 @@
+{
+ "task": "kitchen",
+ "task_version": 2,
+ "method": "opus-train",
+ "date": "2026-12-04T15-43-36",
+ "record_eligible": true,
+ "progress": 0.1675,
+ "score": 0.0,
+ "successes": 0,
+ "episodes": 100,
+ "ms_per_action": 0.078,
+ "steps_lost_to_latency": 0,
+ "clock": "real",
+ "policy_setup_s": 0.0,
+ "surprise_score": 0.0,
+ "time_s": 1086.8,
+ "price_usd": 0.6886,
+ "price_setup_usd": 0.6886,
+ "price_eval_usd": 0.0,
+ "compute_cpu_s": 956.9,
+ "llm_calls": 3,
+ "tokens_in": 21807,
+ "tokens_out": 25706,
+ "llms": [
+  "claude-opus-5-5"
+ ],
+ "effort": "low",
+ "tags": [
+  "train"
+ ],
+ "hardware": "Apple M4",
+ "commit": "2e05565",
+ "error": null,
+ "command": "python -m speedruns.rerun --task kitchen --method opus-train"
+}

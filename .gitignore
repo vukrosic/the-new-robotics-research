@@ -3,3 +3,11 @@ __pycache__/
 .DS_Store
 .venv/
 *.egg-info/
+
+# hidden speedrun surprises (General table): keep private
+speedruns/hidden/
+
+# third-party video clips used only in Vuk's slide deck: not ours to publish
+speedruns/deck/media/
+# local preview server config
+.claude/

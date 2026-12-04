@@ -78,14 +78,17 @@ class ReplayBackend(Backend):
 class ClaudeCLIBackend(Backend):
     name = "claude_cli"
 
-    def __init__(self, model: str = "haiku", timeout: float = 180):
+    def __init__(self, model: str = "haiku", timeout: float = 180, effort: str = None):
         self.model = model
         self.timeout = timeout
+        self.effort = effort  # claude CLI --effort (low, medium, high, ...); None = CLI default
 
     def complete(self, prompt: str, system: str = "") -> Reply:
         cmd = ["claude", "-p", "--model", self.model, "--output-format", "json",
                "--tools", "", "--disable-slash-commands", "--no-session-persistence",
                "--strict-mcp-config"]
+        if self.effort:
+            cmd += ["--effort", self.effort]
         if system:
             cmd += ["--system-prompt", system]
         t0 = time.perf_counter()

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Community paper: how should an LLM control a robot?</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #0b1020; font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #e8ecf6; }
+  .card { width: 1200px; padding: 56px 64px 48px; margin: 0 auto; }
+  .tag { display: inline-block; background: #22d3ee; color: #0b1020; font-weight: 800; font-size: 20px;
+         letter-spacing: .08em; padding: 8px 16px; border-radius: 6px; }
+  h1 { font-size: 64px; line-height: 1.05; margin: 22px 0 14px; font-weight: 850; letter-spacing: -.02em; }
+  h1 em { font-style: normal; color: #22d3ee; }
+  .sub { font-size: 26px; color: #aab4cc; line-height: 1.4; max-width: 1000px; }
+  h2 { font-size: 30px; margin: 40px 0 18px; font-weight: 800; }
+  .ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .way { background: #141b31; border: 1px solid #263152; border-radius: 14px; padding: 22px; }
+  .way b { display: block; font-size: 28px; margin-bottom: 8px; }
+  .way p { font-size: 20px; color: #aab4cc; line-height: 1.4; }
+  .way .k { color: #22d3ee; } .way .t { color: #a78bfa; } .way .d { color: #fb7185; }
+  table { width: 100%; border-collapse: collapse; font-size: 21px; }
+  th { text-align: left; color: #7f8ba8; font-weight: 600; padding: 8px 10px; border-bottom: 1px solid #263152; }
+  td { padding: 10px; border-bottom: 1px solid #1c2440; }
+  .win { color: #4ade80; font-weight: 800; } .lose { color: #fb7185; font-weight: 800; } .mid { color: #fbbf24; font-weight: 800; }
+  .challenge { display: grid; grid-template-columns: 420px 1fr; gap: 28px; margin-top: 40px;
+               background: linear-gradient(135deg, #0e2a3a, #1b1640); border: 2px solid #22d3ee; border-radius: 18px; padding: 26px; }
+  .challenge img { width: 420px; border-radius: 10px; display: block; }
+  .challenge h3 { font-size: 34px; margin-bottom: 10px; }
+  .challenge .big { font-size: 64px; font-weight: 900; color: #22d3ee; line-height: 1; }
+  .challenge p, .challenge li { font-size: 21px; line-height: 1.45; color: #d3d9ea; }
+  .challenge ul { margin: 10px 0 0 22px; }
+  .foot { display: flex; flex-direction: column; gap: 18px; margin-top: 34px; font-size: 22px; color: #aab4cc; }
+  .foot b { color: #e8ecf6; }
+  .coauth { align-self: flex-start; background: #22d3ee; color: #0b1020; font-weight: 800; padding: 14px 20px; border-radius: 10px; font-size: 22px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="tag">COMMUNITY PAPER · SPEEDRUN</span>
+  <h1>How should an LLM <em>control a robot</em>?</h1>
+  <p class="sub">A new research question: the LLM can write the robot's code, write a training script, or steer it
+    step by step. Nobody has measured which works best. We will, together, and publish the paper.</p>
+
+  <h2>Three ways an LLM can control a robot</h2>
+  <div class="ways">
+    <div class="way"><b class="k">1. Program</b><p>The LLM writes a controller once (plain code). The robot runs it, fast, with no LLM in the loop.</p></div>
+    <div class="way"><b class="t">2. Train</b><p>The LLM writes a training script. A neural network learns the skill on a laptop CPU.</p></div>
+    <div class="way"><b class="d">3. Drive</b><p>The LLM picks every action live. Too slow: the world keeps moving while it thinks.</p></div>
+  </div>
+
+  <h2>First results (Claude Opus writes or drives; 100 test episodes)</h2>
+  <table>
+    <tr><th>Task</th><th>Program</th><th>Train</th><th>Drive</th></tr>
+    <tr><td>Reach: arm touches a target</td><td class="win">100% in 21 s</td><td class="win">100% in 122 s</td><td class="lose">0% (10 episodes)</td></tr>
+    <tr><td>Walk: one-legged robot hops 2 m</td><td class="lose">0%</td><td class="win">100% in 287 s</td><td>—</td></tr>
+    <tr><td>Kitchen: robot arm does 4 chores</td><td class="mid">7%</td><td class="lose">0%</td><td>—</td></tr>
+  </table>
+
+  <div class="challenge">
+    <img src="gifs/kitchen_opus-program-fast.gif" alt="Franka arm in the kitchen">
+    <div>
+      <h3>The challenge: Kitchen</h3>
+      <div class="big">best so far: 7%</div>
+      <p style="margin-top:12px">A robot arm must do 4 named chores in 32 s: open the microwave, move the kettle,
+        flip the light, open a cabinet&hellip; Beat the score with any method:</p>
+      <ul>
+        <li>LLM-written code, training, LLM + code mix, or your own idea</li>
+        <li>Runs on a laptop CPU, no GPU needed</li>
+        <li>Submit code; we rerun it from scratch; highest score wins</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div><b>github.com/vukrosic/the-new-robotics-research</b><br>folder <b>speedruns/</b> · first preprint Dec 8, 2026</div>
+    <div class="coauth">Contribute a method or result → co-author or acknowledged in the paper</div>
+  </div>
+</div>
+</body>
+</html>

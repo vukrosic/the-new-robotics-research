@@ -1,0 +1,32 @@
+{
+ "task": "reach",
+ "task_version": 1,
+ "method": "opus-program-fast",
+ "date": "2026-12-04T14-57-24",
+ "record_eligible": true,
+ "score": 1.0,
+ "successes": 100,
+ "episodes": 100,
+ "ms_per_action": 0.014,
+ "steps_lost_to_latency": 0,
+ "clock": "real",
+ "policy_setup_s": 0.0,
+ "time_s": 20.7,
+ "price_usd": 0.0486,
+ "price_setup_usd": 0.0486,
+ "price_eval_usd": 0.0,
+ "compute_cpu_s": 0.2,
+ "llm_calls": 1,
+ "tokens_in": 2569,
+ "tokens_out": 1404,
+ "llms": [
+  "claude-opus-5-5"
+ ],
+ "tags": [
+  "program"
+ ],
+ "hardware": "Apple M4",
+ "commit": "2e05565",
+ "error": null,
+ "command": "python -m speedruns.rerun --task reach --method opus-program-fast"
+}

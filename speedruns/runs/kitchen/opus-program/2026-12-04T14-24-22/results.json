@@ -1,0 +1,32 @@
+{
+ "task": "kitchen",
+ "method": "opus-program",
+ "date": "2026-12-04T14-24-22",
+ "record_eligible": true,
+ "progress": 0.3425,
+ "score": 0.0,
+ "successes": 0,
+ "episodes": 100,
+ "ms_per_action": 0.02,
+ "steps_lost_to_latency": 0,
+ "clock": "real",
+ "policy_setup_s": 103.4,
+ "time_s": 1523.8,
+ "price_usd": 3.3401,
+ "price_setup_usd": 3.3401,
+ "price_eval_usd": 0.0,
+ "compute_cpu_s": 11.6,
+ "llm_calls": 3,
+ "tokens_in": 38283,
+ "tokens_out": 151694,
+ "llms": [
+  "claude-opus-5-5"
+ ],
+ "tags": [
+  "program"
+ ],
+ "hardware": "Apple M4",
+ "commit": "2e05565",
+ "error": null,
+ "command": "python -m speedruns.rerun --task kitchen --method opus-program"
+}
