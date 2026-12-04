@@ -1,0 +1,34 @@
+{
+ "task": "ant",
+ "task_version": 1,
+ "method": "opus-program-fast",
+ "date": "2026-12-04T16-50-59",
+ "record_eligible": true,
+ "progress": 0.3082,
+ "score": 0.22,
+ "successes": 22,
+ "episodes": 100,
+ "ms_per_action": 0.013,
+ "steps_lost_to_latency": 0,
+ "clock": "real",
+ "policy_setup_s": 0.0,
+ "time_s": 50.4,
+ "price_usd": 0.1389,
+ "price_setup_usd": 0.1389,
+ "price_eval_usd": 0.0,
+ "compute_cpu_s": 1.6,
+ "llm_calls": 2,
+ "tokens_in": 7095,
+ "tokens_out": 4110,
+ "llms": [
+  "claude-opus-5-5"
+ ],
+ "effort": "low",
+ "tags": [
+  "program"
+ ],
+ "hardware": "Apple M4",
+ "commit": "03e4333",
+ "error": null,
+ "command": "python -m speedruns.rerun --task ant --method opus-program-fast"
+}

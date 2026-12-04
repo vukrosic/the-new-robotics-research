@@ -54,7 +54,7 @@ Ranked by **score** (success rate on 100 fixed seeds). The other columns are sho
 
 ## Tasks (MuJoCo + Gymnasium, all run on a laptop CPU)
 
-Current records: [RECORDS.md](RECORDS.md).
+Current records: [RECORDS.md](RECORDS.md). Why these tasks, and the criteria for a good community speedrun: [CRITERIA.md](CRITERIA.md).
 
 | Task | Env | Success in one episode | Best so far (score on 100 eval seeds) |
 |---|---|---|---|
@@ -62,8 +62,10 @@ Current records: [RECORDS.md](RECORDS.md).
 | Walk | Hopper-v5 | 2 m forward in 1,000 steps without falling | 100%: opus-train in 286.5 s (program methods 0%); race on time |
 | Reach-fault | Reacher-v5, 10 targets, hidden joint fault | last 3 of 10 targets hit within 2 cm | Opus 50%; human-written adaptive 100% |
 | Kitchen | FrankaKitchen-v1 (Gymnasium-Robotics), Franka Panda arm | 4 chores named per episode (of 7) done within 400 steps (32 s), random start | 7%: opus-program (50% of chores done) |
+| Slide | FetchSlide-v4 (Gymnasium-Robotics), Fetch arm | puck within 5 cm of a goal out of reach at the last of 50 steps (2 s) | 18%: opus-program-fast |
+| Ant | Ant-v5 | 10 m forward in 1,000 steps (50 s) without flipping | 22%: opus-program-fast |
+| Hand | HandManipulateBlockRotateZ-v1 (Gymnasium-Robotics), Shadow hand | block within 0.1 rad of a random target angle about z at the last of 100 steps (4 s) | 4%: zero (doing nothing); opus-program-fast 2% |
 | Balance | InvertedDoublePendulum-v5 | upright for 1,000 steps | not built |
-| Push | Pusher-v5 | object within 5 cm of the goal | not built |
 
 **Reach** (`--task reach`). A 2-joint planar arm puts its fingertip on one random target within 50 steps (1 s); success is
 the fingertip within 2 cm at the last step. A Jacobian-transpose PD controller solves it, so it only checks that a
@@ -97,7 +99,20 @@ program or a trained network. Needs `pip install gymnasium-robotics` (1.4.2); `t
 fixes its joint-type check for mujoco 4.x without editing site-packages. Physics runs at a 0.004 s timestep x 20
 substeps (library default 0.002 s x 40; same 0.08 s control step), so 100 eval episodes take at most 18 s.
 
-Harder tasks come later (Ant, dish loading in LIBERO or RoboCasa).
+**Slide** (`--task slide`). The Fetch arm, gripper locked, must hit a puck so it slides across a low-friction table and
+stops within 5 cm of a goal that is usually out of the arm's reach. The friction is not in the task text: a method finds it
+by trying on design seeds. A hand-written push along the line to the goal (`scripted-slide`) scores 9%. Progress is
+1 - final distance / starting distance.
+
+**Ant** (`--task ant`). The four-legged MuJoCo Ant (8 joints, contact forces left out of the 27-float observation) must end
+its 1,000-step (50 s) episode at least 10 m ahead without flipping (torso height outside [0.2, 1.0] m ends the episode).
+The action order differs from the joint order in the observation; the task text says so. Progress is computed as for Walk.
+
+**Hand** (`--task hand`). The Shadow Dexterous Hand (20 actuators) must turn a 5 cm cube on its palm about the vertical
+axis to a random target angle within 0.1 rad, at the last of 100 steps (4 s). Doing nothing scores 4% (the target is
+sometimes near the start angle). Progress is 1 - final angle / starting angle, and 0 if the cube falls off the palm.
+
+Harder tasks come later (dish loading in LIBERO or RoboCasa).
 
 Tasks that need the episode history to judge success set `TASK_ENV_FILE = True`; rerun.py then puts
 `task_env.py` in the method's working folder, so `from task_env import make_env` builds the task's env
@@ -117,7 +132,9 @@ Tasks that need the episode history to judge success set `TASK_ENV_FILE = True`;
 
 | Method | Tags | What it does |
 |---|---|---|
+| zero | baseline, human-written | does nothing (all-zero action); the floor on every task |
 | scripted-jacobian | program, human-written | Jacobian-transpose PD on the fingertip error; reach tasks only |
+| scripted-slide | program, human-written | moves behind the puck, pushes along the line to the goal; ignores friction |
 | scripted-adaptive | program, human-written | scripted-jacobian plus an online estimate of each joint's torque sign; written knowing the reach-fault fault |
 | opus-program | program | Opus writes policy.py; checked on 20 design seeds; up to 2 rewrites from the score |
 | opus-program-fast | program | Opus at `--effort low` writes a policy.py of at most 150 lines (no learning, no search in setup); checked on 10 design seeds; rewrites until 60 s have passed |
@@ -150,6 +167,8 @@ speedruns/
   SPEED.md           how the tasks were made fast, and how to speed them up on your machine
   rerun.py           reruns a method from scratch: time, price, compute, eval
   eval.py            evaluates a policy folder on the eval seeds
+  make_gif.py        records one episode of a policy as a GIF (gifs/<task>_<method>.gif)
+  CRITERIA.md        what makes a good community speedrun; every task scored against it
   common.py          task loading, policy loading, real-time evaluation
   tasks/<task>/task.py     env, task text given to methods, seeds, success test
   methods/<name>/method.py one folder per submitted method

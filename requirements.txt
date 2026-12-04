@@ -5,3 +5,4 @@ gymnasium==1.4.0
 gymnasium-robotics==1.4.2
 torch>=2.2
 # optional: matplotlib (only for tracks/12-llm-vs-standard-training/baseline/results/sweep.png)
+# optional: pillow (only for speedruns/make_gif.py)

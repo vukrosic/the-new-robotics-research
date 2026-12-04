@@ -1,0 +1,34 @@
+{
+ "task": "hand",
+ "task_version": 1,
+ "method": "opus-program-fast",
+ "date": "2026-12-04T16-51-57",
+ "record_eligible": true,
+ "progress": 0.0903,
+ "score": 0.02,
+ "successes": 2,
+ "episodes": 100,
+ "ms_per_action": 0.01,
+ "steps_lost_to_latency": 0,
+ "clock": "real",
+ "policy_setup_s": 0.0,
+ "time_s": 45.7,
+ "price_usd": 0.1351,
+ "price_setup_usd": 0.1351,
+ "price_eval_usd": 0.0,
+ "compute_cpu_s": 1.1,
+ "llm_calls": 2,
+ "tokens_in": 7692,
+ "tokens_out": 3681,
+ "llms": [
+  "claude-opus-5-5"
+ ],
+ "effort": "low",
+ "tags": [
+  "program"
+ ],
+ "hardware": "Apple M4",
+ "commit": "03e4333",
+ "error": null,
+ "command": "python -m speedruns.rerun --task hand --method opus-program-fast"
+}

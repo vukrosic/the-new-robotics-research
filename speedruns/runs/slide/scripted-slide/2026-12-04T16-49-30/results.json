@@ -1,0 +1,35 @@
+{
+ "task": "slide",
+ "task_version": 1,
+ "method": "scripted-slide",
+ "date": "2026-12-04T16-49-30",
+ "record_eligible": true,
+ "progress": 0.3241,
+ "score": 0.09,
+ "successes": 9,
+ "episodes": 100,
+ "ms_per_action": 0.005,
+ "steps_lost_to_latency": 0,
+ "clock": "real",
+ "policy_setup_s": 0.0,
+ "time_s": 0.0,
+ "price_usd": 0.0,
+ "price_setup_usd": 0.0,
+ "price_eval_usd": 0.0,
+ "compute_cpu_s": 0.0,
+ "llm_calls": 0,
+ "tokens_in": 0,
+ "tokens_out": 0,
+ "llms": [
+  "none"
+ ],
+ "effort": null,
+ "tags": [
+  "program",
+  "human-written"
+ ],
+ "hardware": "Apple M4",
+ "commit": "03e4333",
+ "error": null,
+ "command": "python -m speedruns.rerun --task slide --method scripted-slide"
+}
