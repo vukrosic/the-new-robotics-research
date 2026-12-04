@@ -9,5 +9,7 @@ speedruns/hidden/
 
 # third-party video clips used only in Vuk's slide deck: not ours to publish
 speedruns/deck/media/
+# Vuk's private slide deck and Douyin images: not published
+speedruns/deck/
 # local preview server config
 .claude/

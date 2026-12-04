@@ -47,5 +47,6 @@ A track is one research question with a result either way.
 - Put the exact command that reproduces your numbers in the PR description.
 - Keep it small scale and CPU-only. GPU benchmarks go in `benchmarks/` (planned) as download-and-run scripts, never copied code.
 - Never commit API keys or tokens.
+- Keep files small: git keeps every version forever, so shrink images before the first commit. GIFs at 320×240 and under 800 KB (`python -m speedruns.make_gif` does this; use `--every 2` if it warns), PNGs under 300 KB, no videos or model weights over 1 MB.
 - If your result changes a verdict in [AREAS.md](AREAS.md), edit the row and link the result.
 - Add yourself to [CREDITS.md](CREDITS.md) in the same PR.

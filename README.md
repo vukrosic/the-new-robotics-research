@@ -19,9 +19,12 @@ We are writing one community paper on how an LLM should control a robot: Program
 | Group | Language | How to join |
 |---|---|---|
 | Discord | English | https://discord.gg/6AbXGpKTwN |
-| WeChat 微信群 | 中文 | Message us on Discord or X for an invite |
-| Douyin 抖音群 | 中文 | Message us on Discord or X for an invite |
+| WeChat 微信群 | 中文 | <img src="assets/groups/wechat.png" width="140" alt="WeChat group QR code"><br>Scan in WeChat. Valid until December 11, 2026. |
+| Douyin 抖音群 | 中文 | <img src="assets/groups/douyin.png" width="140" alt="Douyin group code"><br>Scan in Douyin, or search group number 950479064119. Code valid until December 11, 2026. |
+| RedNote 小红书群 | 中文 | <img src="assets/groups/rednote.png" width="140" alt="RedNote group QR code"><br>Scan in RedNote. Valid until January 1, 2027. |
 | X | English | https://x.com/VukRosic99 |
+
+Code expired? Message us on Discord or X for a new one.
 
 ## Before and after 17 November 2026
 

@@ -13,7 +13,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 def episode(task, pol, seed, render=False, every=1, camera=None):
     cam = {"camera_name": camera} if camera else {}
-    env = task.make_env(render_mode="rgb_array", width=480, height=360, **cam) if render else task.make_env()
+    env = task.make_env(render_mode="rgb_array", width=320, height=240, **cam) if render else task.make_env()
     if hasattr(pol, "reset"):
         pol.reset()
     obs, _ = env.reset(seed=seed)
@@ -51,7 +51,10 @@ def main():
     out = a.out or os.path.join(ROOT, "speedruns", "gifs", f"{task.NAME}_{method}.gif")
     dt = (getattr(task, "DT", None) or task.make_env().unwrapped.dt) * a.every / a.speed
     frames[0].save(out, save_all=True, append_images=frames[1:], duration=int(1000 * dt), loop=0, optimize=True)
-    print(f"{out}: seed {seed}, success {ok}, {len(frames)} frames")
+    kb = os.path.getsize(out) // 1024
+    print(f"{out}: seed {seed}, success {ok}, {len(frames)} frames, {kb} KB")
+    if kb > 800:  # keep the repo small: GIFs stay under 800 KB
+        print(f"  over 800 KB: rerun with --every 2 (or 3) before committing")
 
 
 if __name__ == "__main__":

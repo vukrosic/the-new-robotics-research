@@ -20,10 +20,13 @@ Fable 5.2（Anthropic）于 2026 年 11 月 9 日发布，GPT-6.2 Sol 和 GPT-6.
 
 | 群 | 语言 | 加入方式 |
 |---|---|---|
-| 微信群 WeChat | 中文 | 在 Discord 或 X 私信我们，获取邀请 |
-| 抖音群 Douyin | 中文 | 在 Discord 或 X 私信我们，获取邀请 |
+| 微信群 WeChat | 中文 | <img src="assets/groups/wechat.png" width="140" alt="微信群二维码"><br>用微信扫码。有效期至 2026 年 12 月 11 日。 |
+| 抖音群 Douyin | 中文 | <img src="assets/groups/douyin.png" width="140" alt="抖音群码"><br>用抖音扫码，或搜索群号 950479064119。抖音码有效期至 2026 年 12 月 11 日。 |
+| 小红书群 RedNote | 中文 | <img src="assets/groups/rednote.png" width="140" alt="小红书群二维码"><br>用小红书扫码。有效期至 2027 年 1 月 1 日。 |
 | Discord | 英文 | https://discord.gg/6AbXGpKTwN |
 | X | 英文 | https://x.com/VukRosic99 |
+
+二维码过期了？在 Discord 或 X 私信我们，获取新的。
 
 ## 研究问题
 
